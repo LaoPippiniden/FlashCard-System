@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ja" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flashcard System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* ===== Perplexity Design System (trimmed to essentials, unchanged tokens) ===== */
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+      }
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-background);
+      color: var(--color-text);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+    h1 { font-size: var(--font-size-3xl); }
+    h2 { font-size: var(--font-size-2xl); }
+    h3 { font-size: var(--font-size-xl); }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-16);
+      max-width: var(--container-lg);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      padding: var(--space-16) var(--space-16) var(--space-8);
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-header-inner {
+      max-width: var(--container-lg);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-16);
+    }
+
+    .app-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .app-title-tag {
+      font-size: var(--font-size-xs);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-3);
+      color: var(--color-success);
+      border: 1px solid rgba(var(--color-success-rgb), 0.4);
+    }
+
+    .app-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-16);
+      border-radius: var(--radius-base);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+      background: var(--color-secondary);
+      color: var(--color-text);
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-btn-primary-text);
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+    .btn-primary:active {
+      background: var(--color-primary-active);
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--color-secondary-hover);
+    }
+    .btn-secondary:active {
+      background: var(--color-secondary-active);
+      transform: translateY(1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--color-border);
+    }
+    .btn-ghost:hover {
+      background: var(--color-secondary);
+    }
+
+    .btn-sm {
+      padding: var(--space-4) var(--space-10);
+      font-size: var(--font-size-xs);
+    }
+
+    main {
+      flex: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.6),
+        rgba(255, 255, 255, 0)
+      );
+    }
+
+    .view {
+      display: none;
+      padding-top: var(--space-16);
+      padding-bottom: var(--space-24);
+    }
+    .view.active {
+      display: block;
+    }
+
+    .deck-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
+    }
+    @media (min-width: 768px) {
+      .deck-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .deck-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card-surface {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      min-height: 120px;
+      transition: box-shadow var(--duration-normal) var(--ease-standard),
+        transform var(--duration-normal) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+    }
+    .card-surface.clickable {
+      cursor: pointer;
+    }
+    .card-surface.clickable:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+      border-color: rgba(var(--color-teal-500-rgb), 0.4);
+    }
+
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .deck-name {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+    }
+    .deck-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+    .deck-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+      font-size: var(--font-size-xs);
+    }
+    .pill {
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-2);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      white-space: nowrap;
+    }
+    .pill-primary {
+      background: var(--color-bg-3);
+      border-color: rgba(var(--color-success-rgb), 0.4);
+      color: var(--color-success);
+    }
+    .pill-muted {
+      background: var(--color-secondary);
+      border-color: var(--color-border);
+      color: var(--color-text-secondary);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-12);
+      gap: var(--space-8);
+    }
+
+    .breadcrumbs {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .breadcrumbs span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+      margin-bottom: var(--space-16);
+    }
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .stat-item {
+      padding: var(--space-12);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-1);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .stat-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+    .stat-value {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .session-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .session-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-16);
+    }
+
+    .progress-bar {
+      position: relative;
+      flex: 1;
+      height: 8px;
+      background: rgba(var(--color-brown-600-rgb), 0.1);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .progress-bar-inner {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-teal-300)
+      );
+      transition: width 240ms var(--ease-standard);
+    }
+    .progress-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-left: var(--space-8);
+      white-space: nowrap;
+    }
+
+    .session-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .flashcard {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-20);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      position: relative;
+    }
+
+    .flashcard-question {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-8);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+      font-size: var(--font-size-xs);
+    }
+
+    .tag-pill {
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-8);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: rgba(6, 78, 59, 0.9);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--color-secondary);
+    }
+    .choice-btn:hover {
+      background: var(--color-secondary-hover);
+    }
+
+    .session-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+
+    .answer-block {
+      border-radius: var(--radius-md);
+      background: var(--color-bg-1);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    .answer-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+    }
+
+    .answer-main {
+      font-size: var(--font-size-md);
+    }
+
+    .answer-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+    @media (min-width: 640px) {
+      .rating-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .rating-btn-again {
+      background: rgba(var(--color-error-rgb), 0.1);
+      border: 1px solid rgba(var(--color-error-rgb), 0.45);
+      color: var(--color-error);
+    }
+    .rating-btn-hard {
+      background: rgba(var(--color-warning-rgb), 0.1);
+      border: 1px solid rgba(var(--color-warning-rgb), 0.45);
+      color: var(--color-warning);
+    }
+    .rating-btn-good {
+      background: rgba(var(--color-success-rgb), 0.1);
+      border: 1px solid rgba(var(--color-success-rgb), 0.45);
+      color: var(--color-success);
+    }
+    .rating-btn-easy {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: rgba(37, 99, 235, 1);
+    }
+
+    .rating-btn-again:hover {
+      background: rgba(var(--color-error-rgb), 0.18);
+    }
+    .rating-btn-hard:hover {
+      background: rgba(var(--color-warning-rgb), 0.18);
+    }
+    .rating-btn-good:hover {
+      background: rgba(var(--color-success-rgb), 0.18);
+    }
+    .rating-btn-easy:hover {
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .rating-label-main {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+    .rating-label-sub {
+      font-size: var(--font-size-xs);
+    }
+
+    .session-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+    }
+
+    .complete-panel {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .complete-title {
+      font-size: var(--font-size-2xl);
+    }
+
+    .complete-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+
+    .complete-stat-item {
+      padding: var(--space-12);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      font-size: var(--font-size-sm);
+    }
+    .complete-stat-label {
+      color: var(--color-text-secondary);
+    }
+    .complete-stat-value {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-lg);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
+    }
+    @media (min-width: 768px) {
+      .settings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .setting-group {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      padding: var(--space-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-12);
+      font-size: var(--font-size-sm);
+    }
+
+    .setting-label {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .setting-label-title {
+      font-weight: var(--font-weight-medium);
+    }
+    .setting-label-desc {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+    }
+
+    .input-number {
+      width: 80px;
+      padding: var(--space-6) var(--space-8);
+      border-radius: var(--radius-base);
+      border: 1px solid var(--color-border);
+      font-size: var(--font-size-sm);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+    .input-number:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: 1px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 12px;
+      background: rgba(var(--color-brown-600-rgb), 0.2);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--duration-fast) var(--ease-standard);
+    }
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--color-surface);
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+    .toggle[data-on="true"] {
+      background: rgba(var(--color-teal-500-rgb), 0.9);
+    }
+    .toggle[data-on="true"] .toggle-thumb {
+      transform: translateX(18px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    .error-banner {
+      margin-bottom: var(--space-12);
+      padding: var(--space-10) var(--space-12);
+      border-radius: var(--radius-md);
+      background: rgba(var(--color-error-rgb), 0.08);
+      border: 1px solid rgba(var(--color-error-rgb), 0.5);
+      color: var(--color-error);
+      font-size: var(--font-size-sm);
+      display: none;
+    }
+    .error-banner.active {
+      display: block;
+    }
+
+    .helper-text {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-family-mono);
+      font-size: 11px;
+      margin-left: 2px;
+    }
+
+    .empty-state {
+      padding: var(--space-16);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--color-border);
+      text-align: center;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+    .justify-between {
+      justify-content: space-between;
+    }
+    .mt-8 {
+      margin-top: var(--space-8);
+    }
+    .mt-16 {
+      margin-top: var(--space-16);
+    }
+    .mb-8 {
+      margin-bottom: var(--space-8);
+    }
+    .mb-16 {
+      margin-bottom: var(--space-16);
+    }
+    .text-xs {
+      font-size: var(--font-size-xs);
+    }
+    .text-sm {
+      font-size: var(--font-size-sm);
+    }
+    .text-muted {
+      color: var(--color-text-secondary);
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+        format('woff2');
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header" aria-label="Flashcard System ヘッダー">
+      <div class="app-header-inner">
+        <div class="app-title-block">
+          <div class="app-title">
+            <h1>Flashcard System</h1>
+            <span class="app-title-tag">FSRS準備中</span>
+          </div>
+          <p class="text-xs text-muted">
+            ブラウザ上で動作する学習支援フラッシュカードシステム（FSRSロジックはダミー実装）
+          </p>
+        </div>
+        <div class="app-header-actions">
+          <button id="btn-import" class="btn btn-secondary btn-sm" type="button">
+            データインポート
+          </button>
+          <button id="btn-export" class="btn btn-secondary btn-sm" type="button">
+            データエクスポート
+          </button>
+          <button id="btn-settings" class="btn btn-ghost btn-sm" type="button">
+            設定
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div id="error-banner" class="error-banner" role="alert" aria-live="polite"></div>
+
+        <!-- 1. ホーム（デッキ選択） -->
+        <section id="view-home" class="view active" aria-label="デッキ一覧">
+          <div class="section-header">
+            <h2>デッキ一覧</h2>
+            <span class="text-xs text-muted">
+              初回起動時に cards.json を読み込みます
+            </span>
+          </div>
+          <div id="home-empty" class="empty-state" style="display:none;">
+            cards.json の読み込みに失敗しました。リポジトリ直下に cards.json を配置してください。
+          </div>
+          <div id="deck-list" class="deck-list" aria-live="polite"></div>
+        </section>
+
+        <!-- 2. デッキ詳細 -->
+        <section id="view-deck" class="view" aria-label="デッキ詳細">
+          <div class="breadcrumbs">
+            <button id="btn-deck-back" class="btn btn-ghost btn-sm" type="button">
+              ← ホーム
+            </button>
+            <span> / デッキ詳細</span>
+          </div>
+
+          <div class="section-header">
+            <div>
+              <h2 id="deck-title">デッキ名</h2>
+              <p id="deck-subtitle" class="text-xs text-muted mt-8">
+                デッキの統計情報と学習アクション
+              </p>
+            </div>
+            <div class="flex-row flex-wrap">
+              <button id="btn-start-session" class="btn btn-primary" type="button">
+                復習を開始
+              </button>
+              <button id="btn-show-all-cards" class="btn btn-secondary" type="button">
+                全カードを表示
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="デッキ統計">
+            <div class="stat-item">
+              <div class="stat-label">総カード数</div>
+              <div id="stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">今日の復習予定</div>
+              <div id="stat-due-today" class="stat-value">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">新規カード</div>
+              <div id="stat-new" class="stat-value">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">学習中</div>
+              <div id="stat-learning" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div id="deck-cards-placeholder" class="empty-state">
+            「全カードを表示」をクリックすると、カード一覧閲覧モードを後で実装できます。
+          </div>
+        </section>
+
+        <!-- 3. 学習セッション -->
+        <section id="view-session" class="view" aria-label="学習セッション">
+          <div class="breadcrumbs">
+            <button id="btn-session-back" class="btn btn-ghost btn-sm" type="button">
+              ← デッキ詳細
+            </button>
+            <span> / セッション</span>
+          </div>
+
+          <div class="session-shell" aria-live="polite">
+            <div class="session-header">
+              <div style="flex:1;">
+                <div class="flex-row justify-between mb-8">
+                  <h2 class="text-sm" id="session-deck-name">デッキ名</h2>
+                  <button id="btn-session-pause" class="btn btn-ghost btn-sm" type="button">
+                    中断 (Esc)
+                  </button>
+                </div>
+                <div class="flex-row">
+                  <div class="progress-bar" aria-hidden="true">
+                    <div id="session-progress-inner" class="progress-bar-inner"></div>
+                  </div>
+                  <div id="session-progress-label" class="progress-label">0 / 0</div>
+                </div>
+                <p class="helper-text mt-8">
+                  1〜4 キーで評価、スペースキーで回答表示、Esc でセッション中断
+                </p>
+              </div>
+            </div>
+
+            <div class="session-body">
+              <article class="flashcard" aria-label="学習カード">
+                <div class="badge-row">
+                  <span id="session-card-index" class="pill-muted">0 / 0</span>
+                  <span id="session-card-type" class="pill">カード種別</span>
+                  <span id="session-card-tags" class="tag-pill" style="display:none;"></span>
+                </div>
+                <div id="session-question" class="flashcard-question">
+                  問題文
+                </div>
+                <div id="session-choice-wrapper" class="choice-list" aria-label="択一選択肢"></div>
+
+                <div id="session-answer-wrapper" class="session-footer" style="display:none;">
+                  <div class="answer-block">
+                    <div class="answer-label">正解</div>
+                    <div id="session-answer" class="answer-main"></div>
+                    <div id="session-answer-judge" class="answer-meta"></div>
+                  </div>
+                  <div id="session-explanation-block" class="answer-block" style="display:none;">
+                    <div class="answer-label">解説</div>
+                    <div id="session-explanation" class="answer-main"></div>
+                  </div>
+
+                  <div class="rating-row" aria-label="回答評価ボタン">
+                    <button id="btn-rate-again" class="btn rating-btn-again" type="button" data-rating="0">
+                      <div class="rating-label-main">もう一度</div>
+                      <div id="label-again" class="rating-label-sub">（ダミー日付）</div>
+                    </button>
+                    <button id="btn-rate-hard" class="btn rating-btn-hard" type="button" data-rating="1">
+                      <div class="rating-label-main">難しい</div>
+                      <div id="label-hard" class="rating-label-sub">（ダミー日付）</div>
+                    </button>
+                    <button id="btn-rate-good" class="btn rating-btn-good" type="button" data-rating="2">
+                      <div class="rating-label-main">普通</div>
+                      <div id="label-good" class="rating-label-sub">（ダミー日付）</div>
+                    </button>
+                    <button id="btn-rate-easy" class="btn rating-btn-easy" type="button" data-rating="3">
+                      <div class="rating-label-main">簡単</div>
+                      <div id="label-easy" class="rating-label-sub">（ダミー日付）</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="session-primary-action" class="session-footer">
+                  <button id="btn-show-answer" class="btn btn-primary" type="button">
+                    回答を表示 (Space)
+                  </button>
+                </div>
+              </article>
+
+              <div class="session-meta">
+                <div>
+                  本日の学習枚数（セッション内）:
+                  <span id="session-count-learned">0</span>
+                </div>
+                <div>
+                  正解率（択一・ダミー）:
+                  <span id="session-accuracy">-- %</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. セッション完了 -->
+        <section id="view-complete" class="view" aria-label="セッション完了">
+          <div class="breadcrumbs">
+            <button id="btn-complete-home" class="btn btn-ghost btn-sm" type="button">
+              ← ホーム
+            </button>
+            <span> / セッション完了</span>
+          </div>
+
+          <div class="complete-panel mt-16">
+            <h2 class="complete-title">本日の学習が完了しました</h2>
+            <p class="text-sm text-muted">
+              おつかれさまでした。以下はこのセッションのサマリーです。
+            </p>
+
+            <div class="complete-stats" aria-label="セッション統計">
+              <div class="complete-stat-item">
+                <div class="complete-stat-label">学習したカード数</div>
+                <div id="complete-cards" class="complete-stat-value">0</div>
+              </div>
+              <div class="complete-stat-item">
+                <div class="complete-stat-label">平均回答時間</div>
+                <div id="complete-avg-time" class="complete-stat-value">-- 秒</div>
+              </div>
+              <div class="complete-stat-item">
+                <div class="complete-stat-label">正解率（ダミー）</div>
+                <div id="complete-accuracy" class="complete-stat-value">-- %</div>
+              </div>
+              <div class="complete-stat-item">
+                <div class="complete-stat-label">セッション種別</div>
+                <div id="complete-session-type" class="complete-stat-value">復習</div>
+              </div>
+            </div>
+
+            <div class="flex-row mt-16">
+              <button id="btn-complete-again" class="btn btn-primary" type="button">
+                もう一度復習
+              </button>
+              <button id="btn-complete-home-bottom" class="btn btn-secondary" type="button">
+                ホームに戻る
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 設定 -->
+        <section id="view-settings" class="view" aria-label="設定">
+          <div class="breadcrumbs">
+            <button id="btn-settings-back" class="btn btn-ghost btn-sm" type="button">
+              ← ホーム
+            </button>
+            <span> / 設定</span>
+          </div>
+
+          <div class="section-header">
+            <h2>設定</h2>
+            <span class="text-xs text-muted">セッションと表示、データ管理</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting-group">
+              <h3 class="text-sm mb-8">セッション設定</h3>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">1セッションあたりのカード数</span>
+                  <span class="setting-label-desc">
+                    デフォルト 20。大きくしすぎると負荷が増えます。
+                  </span>
+                </div>
+                <input id="input-cards-per-session" class="input-number" type="number" min="5" max="100" step="1" />
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">新規カードの1日上限</span>
+                  <span class="setting-label-desc">
+                    新しく学習開始するカード数（FSRS導入時に利用予定）
+                  </span>
+                </div>
+                <input id="input-new-per-day" class="input-number" type="number" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <h3 class="text-sm mb-8">表示設定</h3>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">補足解説の自動表示</span>
+                  <span class="setting-label-desc">
+                    回答表示後、自動的に解説を展開します。
+                  </span>
+                </div>
+                <button id="toggle-show-explanation" class="toggle" type="button" data-on="true" aria-label="補足解説の自動表示トグル">
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">タグの表示</span>
+                  <span class="setting-label-desc">
+                    カードのタグを問題画面に表示します。
+                  </span>
+                </div>
+                <button id="toggle-show-tags" class="toggle" type="button" data-on="true" aria-label="タグ表示トグル">
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <h3 class="text-sm mb-8">データ管理</h3>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">学習履歴のリセット</span>
+                  <span class="setting-label-desc">
+                    ローカルストレージ上の reviewHistory を削除します。
+                  </span>
+                </div>
+                <button id="btn-reset-history" class="btn btn-secondary btn-sm" type="button">
+                  リセット
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">データエクスポート</span>
+                  <span class="setting-label-desc">
+                    reviewHistory と settings を JSON として保存します。
+                  </span>
+                </div>
+                <button id="btn-settings-export" class="btn btn-secondary btn-sm" type="button">
+                  エクスポート
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-label">
+                  <span class="setting-label-title">データインポート</span>
+                  <span class="setting-label-desc">
+                    JSON を読み込み、既存データにマージまたは上書きします（暫定：上書き）。
+                  </span>
+                </div>
+                <button id="btn-settings-import" class="btn btn-secondary btn-sm" type="button">
+                  インポート
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <h3 class="text-sm mb-8">キーボードショートカット</h3>
+              <p class="text-sm mb-8">
+                学習セッション画面で利用できます。
+              </p>
+              <ul class="text-sm">
+                <li>回答表示: <span class="kbd">Space</span></li>
+                <li>評価: <span class="kbd">1</span> もう一度 / <span class="kbd">2</span> 難しい / <span class="kbd">3</span> 普通 / <span class="kbd">4</span> 簡単</li>
+                <li>セッション中断: <span class="kbd">Esc</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <input id="file-input" class="sr-only" type="file" accept="application/json" />
+    </main>
+  </div>
+
+  <script>
+    // ===== アプリケーション状態 =====
+    const LS_KEY = 'flashcard-system-state';
+
+    const defaultState = {
+      reviewHistory: {},
+      settings: {
+        cardsPerSession: 20,
+        newPerDay: 10,
+        showExplanation: true,
+        showTags: true,
+      },
+    };
+
+    let appState = loadState();
+    let decks = [];
+    let currentDeckId = null;
+
+    let currentSession = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          reviewHistory: parsed.reviewHistory || {},
+          settings: Object.assign({}, defaultState.settings, parsed.settings || {}),
+        };
+      } catch (e) {
+        console.warn('Failed to parse state from localStorage', e);
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showError('ローカルストレージの保存に失敗しました（容量超過の可能性があります）。');
+      }
+    }
+
+    function showError(message) {
+      const banner = document.getElementById('error-banner');
+      banner.textContent = message;
+      banner.classList.add('active');
+      setTimeout(() => {
+        banner.classList.remove('active');
+      }, 4000);
+    }
+
+    // ===== ビュー切り替え =====
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    // ===== cards.json ロード =====
+    async function loadDecks() {
+      try {
+        const res = await fetch('cards.json', { cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        const data = await res.json();
+        decks = Array.isArray(data.decks) ? data.decks : [];
+        renderHome();
+      } catch (e) {
+        console.error('Failed to load cards.json', e);
+        decks = [];
+        document.getElementById('home-empty').style.display = 'block';
+        document.getElementById('deck-list').innerHTML = '';
+        showError('cards.json の読み込みに失敗しました。GitHub Pages 上でパスを確認してください。');
+      }
+    }
+
+    // ===== ホーム画面 =====
+    function computeDeckStats(deck) {
+      const total = deck.cards ? deck.cards.length : 0;
+      let dueToday = 0;
+      let newCount = 0;
+      let learningCount = 0;
+
+      const today = new Date().toISOString().slice(0, 10);
+
+      (deck.cards || []).forEach(card => {
+        const meta = appState.reviewHistory[card.id];
+        if (!meta) {
+          newCount += 1;
+        } else {
+          learningCount += 1;
+          // FSRS未実装のため、lastReview 日付が今日なら「今日の復習」とみなすダミー
+          if (meta.lastReview && typeof meta.lastReview === 'string') {
+            if (meta.lastReview.slice(0, 10) === today) {
+              dueToday += 1;
+            }
+          }
+        }
+      });
+
+      return { total, dueToday, newCount, learningCount };
+    }
+
+    function renderHome() {
+      const listEl = document.getElementById('deck-list');
+      listEl.innerHTML = '';
+
+      if (!decks.length) {
+        document.getElementById('home-empty').style.display = 'block';
+        return;
+      } else {
+        document.getElementById('home-empty').style.display = 'none';
+      }
+
+      decks.forEach(deck => {
+        const stats = computeDeckStats(deck);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card-surface clickable';
+        card.setAttribute('aria-label', deck.name || 'デッキ');
+
+        card.innerHTML = `
+          <div class="deck-header">
+            <div>
+              <div class="deck-name">${deck.name || '無名デッキ'}</div>
+              <div class="deck-meta">${deck.id}</div>
+            </div>
+          </div>
+          <div class="deck-stats mt-8">
+            <span class="pill-primary">今日の復習: ${stats.dueToday}</span>
+            <span class="pill">新規: ${stats.newCount}</span>
+            <span class="pill-muted">学習中: ${stats.learningCount}</span>
+            <span class="pill-muted">総カード: ${stats.total}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          openDeck(deck.id);
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    // ===== デッキ詳細 =====
+    function openDeck(deckId) {
+      currentDeckId = deckId;
+      const deck = decks.find(d => d.id === deckId);
+      if (!deck) return;
+
+      const stats = computeDeckStats(deck);
+      document.getElementById('deck-title').textContent = deck.name || '無名デッキ';
+      document.getElementById('deck-subtitle').textContent = `${deck.cards.length} 枚のカードが登録されています。`;
+      document.getElementById('stat-total').textContent = stats.total;
+      document.getElementById('stat-due-today').textContent = stats.dueToday;
+      document.getElementById('stat-new').textContent = stats.newCount;
+      document.getElementById('stat-learning').textContent = stats.learningCount;
+
+      showView('view-deck');
+    }
+
+    // ===== ダミー FSRS スケジューリング =====
+    function dummyFsrsSchedule(card, rating) {
+      // FSRS 本実装まではダミー: 「今日」を次回復習日にする
+      const now = new Date().toISOString();
+      const meta = appState.reviewHistory[card.id] || {
+        lastReview: now,
+        reviewCount: 0,
+        fsrsData: {
+          stability: 0,
+          difficulty: 0,
+          elapsedDays: 0,
+          scheduledDays: 0,
+          reps: 0,
+          lapses: 0,
+          state: 0,
+        },
+      };
+
+      meta.lastReview = now;
+      meta.reviewCount = (meta.reviewCount || 0) + 1;
+      meta.fsrsData.reps = (meta.fsrsData.reps || 0) + 1;
+
+      appState.reviewHistory[card.id] = meta;
+      saveState();
+
+      const labels = ['今日中に再復習', '1日後（ダミー）', '3日後（ダミー）', '5日後（ダミー）'];
+      return labels[rating] || '（ダミー日付）';
+    }
+
+    function dummyFsrsNextDueLabels() {
+      return {
+        again: '今日中に再復習（ダミー）',
+        hard: '1日後（ダミー）',
+        good: '3日後（ダミー）',
+        easy: '5日後（ダミー）',
+      };
+    }
+
+    // ===== セッション構築 =====
+    function buildSessionCards(deck) {
+      const limit = appState.settings.cardsPerSession || 20;
+      const cards = deck.cards || [];
+      return cards.slice(0, limit);
+    }
+
+    function startSession(deckId) {
+      const deck = decks.find(d => d.id === deckId);
+      if (!deck) return;
+
+      const sessionCards = buildSessionCards(deck);
+      if (!sessionCards.length) {
+        showError('このデッキにはカードがありません。');
+        return;
+      }
+
+      const now = performance.now();
+      currentSession = {
+        deckId,
+        cards: sessionCards,
+        currentIndex: 0,
+        phase: 'question',
+        selectedChoiceIndex: null,
+        stats: {
+          answered: 0,
+          correctDummy: 0,
+          totalTimeMs: 0,
+        },
+        lastShownAt: now,
+      };
+
+      document.getElementById('session-deck-name').textContent = deck.name || '無名デッキ';
+
+      const labels = dummyFsrsNextDueLabels();
+      document.getElementById('label-again').textContent = labels.again;
+      document.getElementById('label-hard').textContent = labels.hard;
+      document.getElementById('label-good').textContent = labels.good;
+      document.getElementById('label-easy').textContent = labels.easy;
+
+      renderSessionCard();
+      showView('view-session');
+    }
+
+    function renderSessionProgress() {
+      if (!currentSession) return;
+      const { cards, currentIndex } = currentSession;
+      const total = cards.length;
+      const current = Math.min(currentIndex + 1, total);
+
+      const pct = total ? (currentIndex / total) * 100 : 0;
+      document.getElementById('session-progress-inner').style.width = pct + '%';
+      document.getElementById('session-progress-label').textContent = `${current} / ${total}`;
+      document.getElementById('session-card-index').textContent = `${current} / ${total}`;
+      document.getElementById('session-count-learned').textContent = currentSession.stats.answered;
+      document.getElementById('session-accuracy').textContent = currentSession.stats.answered
+        ? Math.round((currentSession.stats.correctDummy / currentSession.stats.answered) * 100) + ' %'
+        : '-- %';
+    }
+
+    function renderSessionCard() {
+      if (!currentSession) return;
+      const { cards, currentIndex, phase } = currentSession;
+      if (currentIndex >= cards.length) {
+        openCompleteView();
+        return;
+      }
+
+      const card = cards[currentIndex];
+
+      renderSessionProgress();
+
+      const questionEl = document.getElementById('session-question');
+      questionEl.textContent = card.question || '';
+
+      const tagsEl = document.getElementById('session-card-tags');
+      if (appState.settings.showTags && Array.isArray(card.tags) && card.tags.length) {
+        tagsEl.style.display = 'inline-flex';
+        tagsEl.textContent = card.tags.join(', ');
+      } else {
+        tagsEl.style.display = 'none';
+      }
+
+      const isChoice = Array.isArray(card.option) && card.option.length > 0;
+      const typeEl = document.getElementById('session-card-type');
+      typeEl.textContent = isChoice ? '択一問題' : '記述問題';
+
+      const choiceWrapper = document.getElementById('session-choice-wrapper');
+      const answerWrapper = document.getElementById('session-answer-wrapper');
+      const primaryAction = document.getElementById('session-primary-action');
+      const answerJudgeEl = document.getElementById('session-answer-judge');
+      const explanationBlock = document.getElementById('session-explanation-block');
+
+      choiceWrapper.innerHTML = '';
+      answerJudgeEl.textContent = '';
+      explanationBlock.style.display = 'none';
+
+      if (phase === 'question') {
+        answerWrapper.style.display = 'none';
+        primaryAction.style.display = 'flex';
+
+        if (isChoice) {
+          card.option.forEach((choiceText, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn choice-btn';
+            btn.textContent = choiceText;
+            btn.addEventListener('click', () => {
+              currentSession.selectedChoiceIndex = idx;
+              currentSession.phase = 'answer';
+              const elapsed = performance.now() - currentSession.lastShownAt;
+              currentSession.stats.totalTimeMs += elapsed;
+              currentSession.lastShownAt = performance.now();
+              renderSessionCard();
+            });
+            choiceWrapper.appendChild(btn);
+          });
+          document.getElementById('session-card-type').textContent = '択一問題';
+          document.getElementById('btn-show-answer').style.display = 'none';
+        } else {
+          document.getElementById('btn-show-answer').style.display = 'inline-flex';
+        }
+      } else if (phase === 'answer') {
+        answerWrapper.style.display = 'flex';
+        primaryAction.style.display = 'none';
+
+        document.getElementById('session-answer').textContent = card.answer || '';
+
+        if (isChoice && currentSession.selectedChoiceIndex != null) {
+          const selectedText = card.option[currentSession.selectedChoiceIndex];
+          const isCorrect = selectedText === card.answer;
+          currentSession.stats.answered += 1;
+          if (isCorrect) {
+            currentSession.stats.correctDummy += 1;
+          }
+          answerJudgeEl.textContent = isCorrect ? 'あなたの選択: 正解' : `あなたの選択: 不正解（選択: ${selectedText}）`;
+        } else {
+          if (phase === 'answer') {
+            currentSession.stats.answered += 1;
+          }
+        }
+
+        if (card.explanation && appState.settings.showExplanation) {
+          explanationBlock.style.display = 'flex';
+          document.getElementById('session-explanation').textContent = card.explanation;
+        }
+
+        renderSessionProgress();
+      }
+    }
+
+    function rateCurrentCard(rating) {
+      if (!currentSession) return;
+      const { cards, currentIndex } = currentSession;
+      if (currentIndex >= cards.length) return;
+      const card = cards[currentIndex];
+
+      dummyFsrsSchedule(card, rating);
+
+      currentSession.currentIndex += 1;
+      currentSession.phase = 'question';
+      currentSession.selectedChoiceIndex = null;
+      currentSession.lastShownAt = performance.now();
+      renderSessionCard();
+    }
+
+    // ===== セッション完了画面 =====
+    function openCompleteView() {
+      if (!currentSession) return;
+
+      const totalCards = currentSession.cards.length;
+      const avgSec = currentSession.stats.answered
+        ? Math.round(currentSession.stats.totalTimeMs / currentSession.stats.answered / 100) / 10
+        : 0;
+
+      document.getElementById('complete-cards').textContent = String(totalCards);
+      document.getElementById('complete-avg-time').textContent = currentSession.stats.answered
+        ? avgSec.toFixed(1) + ' 秒'
+        : '-- 秒';
+      document.getElementById('complete-accuracy').textContent =
+        currentSession.stats.answered
+          ? Math.round((currentSession.stats.correctDummy / currentSession.stats.answered) * 100) + ' %'
+          : '-- %';
+
+      document.getElementById('complete-session-type').textContent = '復習';
+
+      currentSession = null;
+      showView('view-complete');
+    }
+
+    // ===== 設定反映 =====
+    function syncSettingsUI() {
+      document.getElementById('input-cards-per-session').value = appState.settings.cardsPerSession;
+      document.getElementById('input-new-per-day').value = appState.settings.newPerDay;
+
+      const toggleExplanation = document.getElementById('toggle-show-explanation');
+      const toggleTags = document.getElementById('toggle-show-tags');
+      toggleExplanation.dataset.on = appState.settings.showExplanation ? 'true' : 'false';
+      toggleTags.dataset.on = appState.settings.showTags ? 'true' : 'false';
+    }
+
+    // ===== エクスポート / インポート =====
+    function exportData() {
+      const data = {
+        reviewHistory: appState.reviewHistory,
+        settings: appState.settings,
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'flashcard-review-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importDataFromFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || parsed === null) {
+            throw new Error('ルートがオブジェクトではありません');
+          }
+          if (!parsed.reviewHistory || typeof parsed.reviewHistory !== 'object') {
+            throw new Error('reviewHistory が見つかりません');
+          }
+          appState.reviewHistory = parsed.reviewHistory;
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            appState.settings = Object.assign({}, appState.settings, parsed.settings);
+          }
+          saveState();
+          syncSettingsUI();
+          showError('データのインポートが完了しました。');
+        } catch (err) {
+          console.error(err);
+          showError('インポートデータが不正です: ' + err.message);
+        }
+      };
+      reader.onerror = () => {
+        showError('ファイル読み込み中にエラーが発生しました。');
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // ===== イベントハンドラ登録 =====
+    function setupEventHandlers() {
+      document.getElementById('btn-import').addEventListener('click', () => {
+        document.getElementById('file-input').click();
+      });
+      document.getElementById('btn-settings-import').addEventListener('click', () => {
+        document.getElementById('file-input').click();
+      });
+      document.getElementById('file-input').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file) {
+          importDataFromFile(file);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('btn-export').addEventListener('click', exportData);
+      document.getElementById('btn-settings-export').addEventListener('click', exportData);
+
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        syncSettingsUI();
+        showView('view-settings');
+      });
+      document.getElementById('btn-settings-back').addEventListener('click', () => {
+        showView('view-home');
+      });
+
+      document.getElementById('btn-deck-back').addEventListener('click', () => {
+        showView('view-home');
+      });
+
+      document.getElementById('btn-start-session').addEventListener('click', () => {
+        if (!currentDeckId) return;
+        startSession(currentDeckId);
+      });
+
+      document.getElementById('btn-show-all-cards').addEventListener('click', () => {
+        showError('「全カードを表示」機能は後で実装予定です。');
+      });
+
+      document.getElementById('btn-session-back').addEventListener('click', () => {
+        currentSession = null;
+        showView('view-deck');
+      });
+      document.getElementById('btn-session-pause').addEventListener('click', () => {
+        currentSession = null;
+        showView('view-deck');
+      });
+
+      document.getElementById('btn-show-answer').addEventListener('click', () => {
+        if (!currentSession) return;
+        if (currentSession.phase === 'question') {
+          currentSession.phase = 'answer';
+          const elapsed = performance.now() - currentSession.lastShownAt;
+          currentSession.stats.totalTimeMs += elapsed;
+          currentSession.lastShownAt = performance.now();
+          renderSessionCard();
+        }
+      });
+
+      document.getElementById('btn-rate-again').addEventListener('click', () => rateCurrentCard(0));
+      document.getElementById('btn-rate-hard').addEventListener('click', () => rateCurrentCard(1));
+      document.getElementById('btn-rate-good').addEventListener('click', () => rateCurrentCard(2));
+      document.getElementById('btn-rate-easy').addEventListener('click', () => rateCurrentCard(3));
+
+      document.getElementById('btn-complete-home').addEventListener('click', () => {
+        showView('view-home');
+      });
+      document.getElementById('btn-complete-home-bottom').addEventListener('click', () => {
+        showView('view-home');
+      });
+      document.getElementById('btn-complete-again').addEventListener('click', () => {
+        if (currentDeckId) {
+          startSession(currentDeckId);
+        } else {
+          showView('view-home');
+        }
+      });
+
+      document.getElementById('input-cards-per-session').addEventListener('change', e => {
+        const v = parseInt(e.target.value, 10);
+        if (!isNaN(v) && v >= 5 && v <= 100) {
+          appState.settings.cardsPerSession = v;
+          saveState();
+        } else {
+          e.target.value = appState.settings.cardsPerSession;
+        }
+      });
+
+      document.getElementById('input-new-per-day').addEventListener('change', e => {
+        const v = parseInt(e.target.value, 10);
+        if (!isNaN(v) && v >= 0 && v <= 100) {
+          appState.settings.newPerDay = v;
+          saveState();
+        } else {
+          e.target.value = appState.settings.newPerDay;
+        }
+      });
+
+      document.getElementById('toggle-show-explanation').addEventListener('click', e => {
+        const on = e.currentTarget.dataset.on === 'true';
+        e.currentTarget.dataset.on = on ? 'false' : 'true';
+        appState.settings.showExplanation = !on;
+        saveState();
+      });
+
+      document.getElementById('toggle-show-tags').addEventListener('click', e => {
+        const on = e.currentTarget.dataset.on === 'true';
+        e.currentTarget.dataset.on = on ? 'false' : 'true';
+        appState.settings.showTags = !on;
+        saveState();
+      });
+
+      document.getElementById('btn-reset-history').addEventListener('click', () => {
+        const ok = window.confirm('本当に学習履歴をリセットしますか？この操作は元に戻せません。');
+        if (!ok) return;
+        appState.reviewHistory = {};
+        saveState();
+        renderHome();
+        showError('学習履歴をリセットしました。');
+      });
+
+      window.addEventListener('keydown', e => {
+        const sessionVisible = document.getElementById('view-session').classList.contains('active');
+        if (!sessionVisible) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          currentSession = null;
+          showView('view-deck');
+        } else if (e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          if (currentSession && currentSession.phase === 'question') {
+            document.getElementById('btn-show-answer').click();
+          }
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          if (!currentSession || currentSession.phase !== 'answer') return;
+          const ratingMap = { '1': 0, '2': 1, '3': 2, '4': 3 };
+          rateCurrentCard(ratingMap[e.key]);
+        }
+      });
+    }
+
+    // ===== 初期化 =====
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSettingsUI();
+      setupEventHandlers();
+      loadDecks();
+    });
+  </script>
+</body>
+</html>
